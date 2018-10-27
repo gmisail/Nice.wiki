@@ -35,8 +35,28 @@ title: Test
 Hello, this is a test post.
 ```
 
-All we are doing is creating a post that is called 'Test' and has a body of 'Hello, this is a test post.' Time to generate our project!
+All we are doing is creating a post that is called 'Test' and has a body of 'Hello, this is a test post.' Currently, our website has a base theme and a post. However, we need to define a landing page that is shown when our website is loaded. We will do this by creating a new *page* in `_pages` called `index.html`.
+
+```
+---
+title: Home
+---
+
+<p>Welcome to my landing page!</p>
+```
+Awesome! Now all we have to do is generate our project.
 
 To build our project, run this command:
 `haxelib run Nice build`
 
+This command will compile your website in the `_public` folder. To run it, all you have to do is start a local web server in the `_public` directory. If you open it up, you should see the landing page. By navigating to `_posts/test.html`, you see our post! Now, this site isn't very clean or easy to use. This is where theming comes in! Nice exposes an array of every post and page's data so that you can create navigation systems in your themes. For instance, if you wanted to create a list of links to your posts, you would insert this into your theme:
+
+```
+<ul>
+{{#posts}}
+    <li><a href="/_posts/{{name}}">{{title}}</a></li>
+{{/posts}}
+</ul>
+```
+
+That is basically it for creating Nice projects!
